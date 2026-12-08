@@ -1,7 +1,7 @@
 # ADR #1: Modular Monolith
 
 **Status:** Accepted
-**Date:** TODO (Boyan: date you made the decision)
+**Date:** 2026-12-08
 
 ## Context
 
@@ -20,7 +20,7 @@ Option C, with four modules:
 | Module         | Owns                          | May call                                     |
 | -------------- | ----------------------------- | -------------------------------------------- |
 | `users`        | Google login, roles, blocks   | none                                         |
-| `inventory`    | Equipment and its condition   | `users` (see Note A)                         |
+| `inventory`    | Equipment and its condition   | none (see Note A)                            |
 | `reservations` | Date ranges, pickups, returns | `users`, `inventory`                         |
 | `calendar`     | Google Calendar sync          | none (it receives events from other modules) |
 
@@ -34,9 +34,7 @@ Option C, with four modules:
 
 ### A. Does `inventory` need to call `users`?
 
-No. If role checks happen at the HTTP layer, the route resolves the signed-in user and checks the Quartermaster role once, using `users`' public interface, before `inventory` is called. `inventory` then only receives an already-authorized request (or the acting user's id for audit fields) and never needs to look anything up in `users`. Its "May call" can become **none**, which removes one dependency edge.
-
-> TODO (Boyan): confirm you want to change the table to "none", or keep `users` and say what inventory still needs from it.
+No. If role checks happen at the HTTP layer, the route resolves the signed-in user and checks the Quartermaster role once, using `users`' public interface, before `inventory` is called. `inventory` then only receives an already-authorized request (or the acting user's id for audit fields) and never needs to look anything up in `users`. So its "May call" is **none**, which removes one dependency edge.
 
 ### B. How does `calendar` get the borrower's Google OAuth token?
 

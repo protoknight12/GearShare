@@ -13,18 +13,16 @@ GearShare lets club members reserve shared equipment such as cameras, tripods an
 
 ## Tech Stack
 
-| Layer          | Choice                                     |
-| -------------- | ------------------------------------------ |
-| **Language**   | Python 3.12                                |
-| **Web**        | Flask (one blueprint per module)           |
-| **Database**   | PostgreSQL, accessed with psycopg 3        |
-| **Google**     | Authlib for Google login and OAuth tokens  |
-| **Local run**  | Docker Compose                             |
-| **Tests**      | pytest                                     |
+| Layer          | Choice                                        |
+| -------------- | --------------------------------------------- |
+| **Language**   | Python 3.14                                   |
+| **Web**        | Flask 3.1 (one blueprint per module)          |
+| **Database**   | PostgreSQL 19, accessed with psycopg 3.3      |
+| **Google**     | Authlib 1.9 for Google login and OAuth tokens |
+| **Local run**  | Docker Compose                                |
+| **Tests**      | pytest 9                                      |
 
 **Why it fits GearShare:** Flask is small and unopinionated, so each ADR #1 module maps cleanly to its own package and blueprint without a framework forcing a different structure. GearShare's hard problem is the date-range overlap rule, and keeping the logic in plain SQL on PostgreSQL (range types, constraints, row locks) is simpler in Python than hiding it behind a heavy ORM.
-
-> TODO (Boyan): adjust the version numbers and drop any library you don't plan to use.
 
 ## Repository Layout
 
