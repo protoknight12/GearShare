@@ -1,0 +1,28 @@
+# Local PostgreSQL for GearShare.
+#   docker compose up -d      start the database (creates the tables on first run)
+#   docker compose down -v    stop it and delete the data, so the schema is re-created next time
+services:
+  db:
+    image: postgres:19
+    container_name: gearshare-db
+    environment:
+      POSTGRES_DB: gearshare
+      POSTGRES_USER: gearshare
+      POSTGRES_PASSWORD: gearshare  # local development only
+    ports:
+      - "5432:5432"
+    volumes:
+      # Postgres 18+ images keep their data under /var/lib/postgresql/<version>/
+      - pgdata:/var/lib/postgresql
+      # Every .sql file here runs once, in name order, when the data volume is empty
+      - ./db/schema:/docker-entrypoint-initdb.d:ro
+      # Lets you run the other db/ scripts with: psql -f /gearshare/db/<file>.sql
+      - ./db:/gearshare/db:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gearshare -d gearshare"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
